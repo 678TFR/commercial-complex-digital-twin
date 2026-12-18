@@ -83,13 +83,18 @@ function stageFacadeDetails(parent,panes){
     const [i,j]=key.split(':').map(Number);
     return {x:(i+.5)*size,z:(j+.5)*size,rows};
   });
+  const loaded=[];
   return (camera,range=355)=>{
     const {x,y,z}=camera.position;
-    if(!pending.length||y>310)return;
+    for(const tile of loaded){
+      tile.model.visible=range>0&&y<325&&Math.hypot(x-tile.x,y*.8,z-tile.z)<range+55;
+    }
+    if(!range||!pending.length||y>310)return;
     const index=pending.findIndex(tile=>Math.hypot(x-tile.x,y*.8,z-tile.z)<range);
     if(index<0)return;
-    const [{rows}]=pending.splice(index,1);
-    const model=batch(parent,glass,rows);
+    const [tile]=pending.splice(index,1);
+    const model=batch(parent,glass,tile.rows);
+    loaded.push({...tile,model});
     fixWorldAtmosphere(model);
   };
 }

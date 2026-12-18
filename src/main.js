@@ -47,7 +47,7 @@ const modeInfo = {
 };
 
 async function init() {
-  const renderer = new T.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
+  const renderer = new T.WebGLRenderer({ antialias: false, logarithmicDepthBuffer: true, powerPreference:'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -84,6 +84,7 @@ async function init() {
   const twin = createTwinScene(scene, { complex, city, site, floors: underground.floors });
   const {composer,bloom,antialias} = architecturalComposer(renderer, scene, camera);
   renderer.shadowMap.type=T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate=false;
   city.traverse(object=>{
     if(!object.userData.weatherCanopy)return;
     object.computeBoundingSphere();
@@ -146,13 +147,13 @@ async function init() {
   const captureButton=document.querySelector('#scene-capture');
   const captureStatus=document.querySelector('#scene-capture-status');
   let capturePending=false;
-  let ratio=renderer.getPixelRatio(),adaptiveScale=1,avgMs=11,lastQuality=0;
+  let ratio=renderer.getPixelRatio(),nextRender=0;
   let profile=qualityLevels.medium;
   const desktopOverlay=()=>camera.aspect>1.36&&window.innerWidth>970&&Boolean(viewport.closest('#dashboard-home'));
   function setQuality(){
     const preference=displayQuality.value;
     profile=qualityLevels[preference];
-    const next=cityPixelRatio(preference,window.devicePixelRatio||1,adaptiveScale);
+    const next=cityPixelRatio(preference,window.devicePixelRatio||1,1/cityPixelRatio('medium',window.devicePixelRatio||1));
     antialias.enabled=profile.fxaa;
     if(Math.abs(next-ratio)>.005){
       ratio=next;
@@ -160,7 +161,7 @@ async function init() {
       composer.setPixelRatio(next);
     }
     const lake=city.userData.lake;
-    if(lake.getRenderTarget().width!==profile.reflection)lake.userData.setQuality(profile.reflection,profile.capture);
+    lake.userData.setQuality(profile.reflection,profile.capture);
     const atlas=city.userData.windowAtlas,filter=Math.min(profile.anisotropy,renderer.capabilities.getMaxAnisotropy());
     if(atlas.anisotropy!==filter){atlas.anisotropy=filter;atlas.needsUpdate=true;}
     viewport.dataset.resolutionScale=ratio.toFixed(2);
@@ -201,8 +202,9 @@ async function init() {
         state==='fly'?'WASD 平移 · Q/E 降升 · Shift 加速 · 拖动鼠标转向 · 双击锁定鼠标 · Esc 返回':'沿实时三维航线巡航';
     }});
   function draw(ms) {
-    const started=performance.now();
     frame = 0;
+    if(ms<nextRender){requestFrame();return;}
+    nextRender=ms+(displayQuality.value==='low'?32:0);
     const moving=navigation.update(ms);
     const targetOffset=twinUI.panelOffset(frameWidth);
     const reframing=Math.abs(targetOffset-compositionOffset)>.45;
@@ -219,13 +221,14 @@ async function init() {
       city.userData.hybridBuildings.update(camera);
     }
     weatherEffects.update(ms,outside);
-    trafficEffects.update(ms,outside);
+    trafficEffects.update(ms,outside,displayQuality.value==='low');
     if(interior){
       incidentLayer.visible=false;
       interior.update(ms,data,twinUI.selectedDevice(),Math.min(.06,(ms-(lastDraw||ms))*.001));
     }else updateIncidentLayer();
     lastDraw=ms;
-    composer.render();
+    if(displayQuality.value==='low')renderer.render(scene,camera);
+    else composer.render();
     if(capturePending){
       capturePending=false;
       canvas.toBlob(blob=>{
@@ -245,13 +248,6 @@ async function init() {
     viewport.dataset.renderLighting=[renderer.toneMappingExposure,bloom.strength,bloom.threshold,scene.environmentIntensity].join(',');
     viewport.dataset.weatherEffect=environmentState().effects&&mode==='surface'&&!interior?String(effectiveWeather().rain):'off';
     viewport.dataset.trafficScenario=environmentState().scenario;
-    avgMs=T.MathUtils.lerp(avgMs,performance.now()-started,.035);
-    if(displayQuality.value==='medium'&&ms-lastQuality>4500){
-      lastQuality=ms;
-      const minimum=1/cityPixelRatio('medium',window.devicePixelRatio||1);
-      const desired=T.MathUtils.clamp(adaptiveScale+(avgMs>24?-.06:avgMs<15?.06:0),minimum,1);
-      if(Math.abs(adaptiveScale-desired)>.01){adaptiveScale=desired;setQuality();}
-    }
     if(moving||reframing)requestFrame();
   }
   function requestFrame() {
@@ -317,6 +313,7 @@ async function init() {
   }
   function syncScene(nextMode) {
     mode = nextMode;
+    renderer.shadowMap.needsUpdate=true;
     const atSurface = mode === 'surface'&&!interior;
     for (const group of [city, complex, site]) group.visible = atSurface;
     underground.setMode(interior?'surface':mode);
@@ -407,6 +404,7 @@ async function init() {
     const width = viewport.clientWidth;
     const height = viewport.clientHeight;
     if (!width || !height) return;
+    if(width===frameWidth&&height===frameHeight)return;
     frameWidth=width;frameHeight=height;
     camera.setViewOffset(width,height,compositionOffset,0,width,height);
     renderer.setSize(width, height, false);

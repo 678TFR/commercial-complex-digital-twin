@@ -7,8 +7,8 @@ import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 
 export const nightRendering=Object.freeze({exposure:1.04,bloomStrength:.16,bloomRadius:.26,bloomThreshold:1.24});
 export const qualityLevels=Object.freeze({
-  low:{ratio:.82,reflection:320,capture:.16,shadow:0,facades:215,anisotropy:1,fxaa:true},
-  medium:{ratio:1.22,reflection:640,capture:.105,shadow:768,facades:295,anisotropy:4,fxaa:true},
+  low:{ratio:.72,reflection:0,capture:Infinity,shadow:0,facades:0,anisotropy:1,fxaa:false},
+  medium:{ratio:1.22,reflection:320,capture:.36,shadow:768,facades:215,anisotropy:2,fxaa:true},
   high:{ratio:1.35,reflection:960,capture:.070,shadow:1024,facades:390,anisotropy:4,fxaa:false},
   ultra:{ratio:1.60,reflection:1280,capture:.046,shadow:1536,facades:495,anisotropy:8,fxaa:false},
 });

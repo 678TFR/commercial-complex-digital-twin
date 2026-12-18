@@ -140,15 +140,17 @@ export function createTrafficVisualizationController(parent,extraRoutes=[],asset
     earlier.clone().addScaledVector(heading,-end).toArray(trailBuffer,offset+6);
   }
   let last=0;
-  return {update(ms,surface){
+  return {update(ms,surface,lightweight=false){
     group.visible=surface;
     if(!surface){last=0;return;}
-    if(last&&ms-last<27)return;
+    if(last&&ms-last<(lightweight?65:27))return;
     const dt=last?Math.min(.12,(ms-last)/1000):0;last=ms;
     const state=environmentState();const roads=new Map(state.traffic.map(r=>[r.id,r]));
     for(const route of extraRoutes)roads.set(route.id,simulatedRoad(route,state.scenario));
     for(const {zonal,id} of marks){zonal.visible=state.roadColors;zonal.material.color.setHex(color[(roads.get(id)?.status??1)-1]);}
-    trails.visible=(camera?.position.y??0)>50;
+    trails.visible=!lightweight&&(camera?.position.y??0)>50;
+    for(const {mesh} of imported)mesh.visible=!lightweight;
+    parts[5].mesh.visible=!lightweight;
     for(const a of agents){
       const {route}=a,row=roads.get(route.id);
       a.active=a.index<Math.ceil(a.count*(route.express?[0,.76,.88,1]:[0,.57,.77,1])[row.status]);
@@ -185,7 +187,7 @@ export function createTrafficVisualizationController(parent,extraRoutes=[],asset
       let frame;
       if(route.pointAt){frame=route.pointAt(a.along,lane,side);({x,y:elevation,z}=frame.p);({yaw,pitch}=frame);}
       const sin=Math.sin(yaw),cos=Math.cos(yaw);
-      const external=a.external&&(!camera||camera.position.distanceToSquared(new T.Vector3(x,elevation,z))<900**2);
+      const external=!lightweight&&a.external&&(!camera||camera.position.distanceToSquared(new T.Vector3(x,elevation,z))<900**2);
       const directionLamp=(frame?.merge||Math.abs(a.laneGoal-a.laneBlend)>.12)&&Math.floor(ms/375)%2===0;
       if(route.express)setTrail(a,new T.Vector3(x,elevation+height*.51,z),new T.Vector3(sin,Math.sin(pitch),cos),visible&&trails.visible&&a.speed>3,dt);
       for(const [partIndex,{mesh,offset,scale}] of parts.entries()){
@@ -197,7 +199,7 @@ export function createTrafficVisualizationController(parent,extraRoutes=[],asset
         else pose.scale.setScalar(0);
         pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
       }
-      if(a.external){
+      if(a.external&&!lightweight){
         const {asset,batches,index}=a.external;
         pose.position.set(x,elevation,z);pose.rotation.set(-pitch,yaw,0,'YXZ');
         const {x:w,y:h,z:d}=asset.size;
@@ -210,7 +212,7 @@ export function createTrafficVisualizationController(parent,extraRoutes=[],asset
       }
     });
     for(const {mesh} of parts)mesh.instanceMatrix.needsUpdate=true;
-    for(const {mesh} of imported)mesh.instanceMatrix.needsUpdate=true;
+    if(!lightweight)for(const {mesh} of imported)mesh.instanceMatrix.needsUpdate=true;
     trailGeometry.attributes.position.needsUpdate=true;
   }};
 }
