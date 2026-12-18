@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "retrievedAt": "2026-12-07T13:00:41.858Z",
+  "entries": [
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "black-steel-street-bollard",
+      "name": "Black Steel Street Bollard",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/black-steel-street-bollard",
+      "purpose": "公共广场和亲水平台防撞柱",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/street-furniture/black-steel-street-bollard-lod2.glb",
+          "bytes": 19528,
+          "sha256": "72cba55eb0a18bde9591386ae067d0bec3b57d2b6d074f2b79d7323d55d2e8df",
+          "source": "https://tevy.dev/models/black-steel-street-bollard/v1/lod2.glb",
+          "triangles": 72
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "brushed_concrete",
+      "name": "brushed concrete",
+      "author": "Dario Barresi, Dimitrios Savva",
+      "page": "https://polyhaven.com/a/brushed_concrete",
+      "purpose": "建筑灰色混凝土和石材底座",
+      "changes": "选用 1K JPEG 漫反射、OpenGL 法线和打包 AO/粗糙度/金属度。",
+      "files": [
+        {
+          "path": "textures/pbr/concrete-color.jpg",
+          "bytes": 847278,
+          "sha256": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_diff_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/concrete-normal.jpg",
+          "bytes": 849228,
+          "sha256": "f4953a881f34627cefcc22f780d392314635e31bb41f75cf3888a5af55c21820",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_nor_gl_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/concrete-orm.jpg",
+          "bytes": 783702,
+          "sha256": "374e4408acfb0bb4512f904f6fd3ae1006195ed12f2e258625b5b8b3a91f6528",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "cargo-hauler-van",
+      "name": "Cyber Cargo Van",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/cargo-hauler-van",
+      "purpose": "快速路厢式货运车辆",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vehicles/cargo-hauler-van-lod2.glb",
+          "bytes": 252452,
+          "sha256": "ee7b083bee07370fd171c6ae685f3221ea35953547bbdff769a7f187f4f4c9c5",
+          "source": "https://tevy.dev/models/cargo-hauler-van/v1/lod2.glb",
+          "triangles": 4302
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "city-bus",
+      "name": "Low-Floor City Bus",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/city-bus",
+      "purpose": "快速路公交车辆",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vehicles/city-bus-lod2.glb",
+          "bytes": 95636,
+          "sha256": "39a41f717064f7f98f7d06572ccde86bd83e349373057e88b8c80968690a827a",
+          "source": "https://tevy.dev/models/city-bus/v1/lod2.glb",
+          "triangles": 4036
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "city-street-lamp",
+      "name": "City Street Lamp",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/city-street-lamp",
+      "purpose": "沿路灯柱与 LED 灯头",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/street-furniture/city-street-lamp-lod2.glb",
+          "bytes": 103060,
+          "sha256": "941daffb83f18e60bd6b76d67e3620c04e517657d3817a1136c467200dd6117c",
+          "source": "https://tevy.dev/models/city-street-lamp/v1/lod2.glb",
+          "triangles": 360
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "concrete_pavers",
+      "name": "concrete pavers",
+      "author": "Amal Kumar",
+      "page": "https://polyhaven.com/a/concrete_pavers",
+      "purpose": "花岗灰色铺装与剧院平台",
+      "changes": "选用 1K JPEG 漫反射、OpenGL 法线和打包 AO/粗糙度/金属度。",
+      "files": [
+        {
+          "path": "textures/pbr/pavers-color.jpg",
+          "bytes": 757968,
+          "sha256": "eea1fb8b498154754f4961ce0792092ef56cadc3d210becbb0dc3bf6c96c261d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavers/concrete_pavers_diff_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/pavers-normal.jpg",
+          "bytes": 918300,
+          "sha256": "761c8332b4b53ab06931adf83f5f8f4fa5b7559a1a8267bc7ef865f890b17894",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavers/concrete_pavers_nor_gl_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/pavers-orm.jpg",
+          "bytes": 697269,
+          "sha256": "8375d082a81e6e8043af5f6ec1c5c71ada9577e50faf60a3c412b8df5612eb4e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavers/concrete_pavers_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "concrete-planter",
+      "name": "Concrete Planter",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/concrete-planter",
+      "purpose": "湖岸步道及剧院花池",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/street-furniture/concrete-planter-lod2.glb",
+          "bytes": 109340,
+          "sha256": "25843f7e4228c1351e285104e88fcdd3841187ccd7fc96d3f3d2da6c6352bdce",
+          "source": "https://tevy.dev/models/concrete-planter/v1/lod2.glb",
+          "triangles": 324
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "delivery-van",
+      "name": "High-Roof Delivery Van",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/delivery-van",
+      "purpose": "快速路商务车辆与应急演示车辆",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vehicles/delivery-van-lod2.glb",
+          "bytes": 66908,
+          "sha256": "4c6d165e7ed863c8aabba89af2b8e38ac4ec9f0529e4ee0c362161e6bc6c7d79",
+          "source": "https://tevy.dev/models/delivery-van/v1/lod2.glb",
+          "triangles": 3253
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "family-sedan",
+      "name": "Family Sedan",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/family-sedan",
+      "purpose": "互通快速路轿车",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vehicles/family-sedan-lod2.glb",
+          "bytes": 122748,
+          "sha256": "5bc150a22f9363ab1551c773282bd5da286cad2534304e2b24f12fbbca1e9d38",
+          "source": "https://tevy.dev/models/family-sedan/v1/lod2.glb",
+          "triangles": 5632
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-bus-shelter",
+      "name": "Glass Bus Shelter",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-bus-shelter",
+      "purpose": "城市广场公交停靠亭",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/street-furniture/glass-bus-shelter-lod2.glb",
+          "bytes": 304700,
+          "sha256": "312af0fa500aefcad1df5f5e713762f7b18f97a3ace237ab3f6b64fab8589597",
+          "source": "https://tevy.dev/models/glass-bus-shelter/v1/lod2.glb",
+          "triangles": 1786
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-tower-crown",
+      "name": "Glass Tower Crown",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-tower-crown",
+      "purpose": "幕墙办公塔屋顶构架",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/glass-tower-crown-lod1.glb",
+          "bytes": 134764,
+          "sha256": "a01a01d83a17f919854480f838547a3384ac23b026504b2c283d5904b86ae989",
+          "source": "https://tevy.dev/models/glass-tower-crown/v1/lod1.glb",
+          "triangles": 3032
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-tower-lobby-floor",
+      "name": "Glass Tower Lobby Floor",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-tower-lobby-floor",
+      "purpose": "玻璃办公塔入口模块",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/glass-tower-lobby-floor-lod1.glb",
+          "bytes": 112168,
+          "sha256": "81753cecac68d7d9e0b85daef5c61444c4f41780e59b4a21f2fdb893ae79d42d",
+          "source": "https://tevy.dev/models/glass-tower-lobby-floor/v1/lod1.glb",
+          "triangles": 3276
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-tower-office-floor",
+      "name": "Glass Tower Office Floor",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-tower-office-floor",
+      "purpose": "幕墙办公塔标准层",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/glass-tower-office-floor-lod1.glb",
+          "bytes": 65520,
+          "sha256": "f0dcdb6eee19e123dc89d6c190bd276b38591ad5b027882a33ea5385519c5b86",
+          "source": "https://tevy.dev/models/glass-tower-office-floor/v1/lod1.glb",
+          "triangles": 704
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-tower-plant-floor",
+      "name": "Glass Tower Plant Floor",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-tower-plant-floor",
+      "purpose": "CBD 模块塔机电设备层与立面分带",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/glass-tower-plant-floor-lod1.glb",
+          "bytes": 64976,
+          "sha256": "0488bbd29f8ced032dfec4f63f21518516019504a4cb3c272b40553a9ce45b80",
+          "source": "https://tevy.dev/models/glass-tower-plant-floor/v1/lod1.glb",
+          "triangles": 2144
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "glass-tower-terrace-floor",
+      "name": "Glass Tower Terrace Floor",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/glass-tower-terrace-floor",
+      "purpose": "幕墙办公塔退台模块",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/glass-tower-terrace-floor-lod1.glb",
+          "bytes": 121916,
+          "sha256": "29e03dfa06dcaec90fc087f3618f090c531558859b462483e9cb28707f011157",
+          "source": "https://tevy.dev/models/glass-tower-terrace-floor/v1/lod1.glb",
+          "triangles": 3056
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "grass_concrete_pavement",
+      "name": "grass concrete pavement",
+      "author": "Charlotte Baglioni",
+      "page": "https://polyhaven.com/a/grass_concrete_pavement",
+      "purpose": "绿地和停车透水铺装",
+      "changes": "选用 1K JPEG 漫反射、OpenGL 法线和打包 AO/粗糙度/金属度。",
+      "files": [
+        {
+          "path": "textures/pbr/grass-color.jpg",
+          "bytes": 1061418,
+          "sha256": "cd9011cc59056d088bbaa5d23f78f0b7b348d873d69312d954d5e0d9a5a75483",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_concrete_pavement/grass_concrete_pavement_diff_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/grass-normal.jpg",
+          "bytes": 1339885,
+          "sha256": "f54dc9ca385fef6c9d046a8a04cdc744719171280bd71e8d41ee3cde56fe50a7",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_concrete_pavement/grass_concrete_pavement_nor_gl_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/grass-orm.jpg",
+          "bytes": 912203,
+          "sha256": "de65845a04ea8c2c47d73188c6c60ec98697d5219c68be5b1a1847d777050d1e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_concrete_pavement/grass_concrete_pavement_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "harbour-office",
+      "name": "Harbour Control Office",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/harbour-office",
+      "purpose": "滨水低层商务与休闲街区",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/harbour-office-lod1.glb",
+          "bytes": 953380,
+          "sha256": "c85e7651d91297a2584a6feee0a6462e36813516fd0d4aaebff7b94e689d8af9",
+          "source": "https://tevy.dev/models/harbour-office/v1/lod1.glb",
+          "triangles": 20878
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "hatchback",
+      "name": "Five-Door Hatchback",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/hatchback",
+      "purpose": "模拟车流及场地车辆",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vehicles/hatchback-lod2.glb",
+          "bytes": 77432,
+          "sha256": "a313acc6600f7b0085875695ee477c39bbf8fa78c9c2d5127759a5ffc3252600",
+          "source": "https://tevy.dev/models/hatchback/v1/lod2.glb",
+          "triangles": 4086
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "korean-apartment-tower",
+      "name": "Korean Apartment Tower",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/korean-apartment-tower",
+      "purpose": "现代带阳台高层住宅",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/korean-apartment-tower-lod1.glb",
+          "bytes": 510180,
+          "sha256": "41c81e56a5b9dcae85843c5febb67aeb18e97be29d66b7d3e5b0e15182ad3b5f",
+          "source": "https://tevy.dev/models/korean-apartment-tower/v1/lod1.glb",
+          "triangles": 24452
+        },
+        {
+          "path": "models/buildings/korean-apartment-tower-lod2.glb",
+          "bytes": 582312,
+          "sha256": "6361c78cce0299ff81075090181609230de39a7d1885424844b67793de24dba2",
+          "source": "https://tevy.dev/models/korean-apartment-tower/v1/lod2.glb",
+          "triangles": 1928
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "Metal001",
+      "name": "Metal 001",
+      "author": "Lennart Demes / ambientCG",
+      "page": "https://ambientcg.com/view?id=Metal001",
+      "purpose": "剧院银灰屋面与滨水金属设施",
+      "changes": "提取 1K 颜色、OpenGL 法线、粗糙度和金属度。",
+      "files": [
+        {
+          "path": "textures/pbr/metal-color.jpg",
+          "bytes": 933701,
+          "sha256": "730f8c7cf08c63e68051112ab44094334c66cf35aff54478a32c1651138ec2ea",
+          "source": "https://ambientcg.com/get?file=Metal001_1K-JPG.zip"
+        },
+        {
+          "path": "textures/pbr/metal-metalness.jpg",
+          "bytes": 119009,
+          "sha256": "405ec734b25d4f446a3eac39e33aff5f6bcc22776a786a7244e2e67957bee2d7",
+          "source": "https://ambientcg.com/get?file=Metal001_1K-JPG.zip"
+        },
+        {
+          "path": "textures/pbr/metal-normalgl.jpg",
+          "bytes": 752227,
+          "sha256": "90d136814b7d5ebfe39867775f4e7bd981c8cd01945c8f1b49cfafe30f642496",
+          "source": "https://ambientcg.com/get?file=Metal001_1K-JPG.zip"
+        },
+        {
+          "path": "textures/pbr/metal-roughness.jpg",
+          "bytes": 461538,
+          "sha256": "7bec7ef9627b3e00864e767c2ba735102745f62f284bcf31a29e3bcddc9b4127",
+          "source": "https://ambientcg.com/get?file=Metal001_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "mixed-tenant-block",
+      "name": "Mixed Tenant Block",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/mixed-tenant-block",
+      "purpose": "样板区沿街混合商业与办公",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/mixed-tenant-block-lod1.glb",
+          "bytes": 376688,
+          "sha256": "c34f3bfac6da3cac7b99cf3c86d62106706d01b2737d3e514f51dd50a165e458",
+          "source": "https://tevy.dev/models/mixed-tenant-block/v1/lod1.glb",
+          "triangles": 9337
+        },
+        {
+          "path": "models/buildings/mixed-tenant-block-lod2.glb",
+          "bytes": 614212,
+          "sha256": "61bfded79ff22a3222875509cd3300eb92fc0ec102d975ce77f62ff197c9aa3b",
+          "source": "https://tevy.dev/models/mixed-tenant-block/v1/lod2.glb",
+          "triangles": 976
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "office-tower",
+      "name": "Office Tower",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/office-tower",
+      "purpose": "滨湖办公塔，LOD1/LOD2 地块替换",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/office-tower-lod1.glb",
+          "bytes": 386004,
+          "sha256": "d6241a4c237dfdf8e442fb17dc2ae716462822fb077bc25bd0ce1013b4146684",
+          "source": "https://tevy.dev/models/office-tower/v2/lod1.glb",
+          "triangles": 18696
+        },
+        {
+          "path": "models/buildings/office-tower-lod2.glb",
+          "bytes": 426084,
+          "sha256": "8bde44649bd969c0d591b1c1a825dddd99bcfc77f9f690ea9844c03e93e28bd4",
+          "source": "https://tevy.dev/models/office-tower/v2/lod2.glb",
+          "triangles": 1212
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "painted_wooden_bench",
+      "name": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "page": "https://polyhaven.com/a/painted_wooden_bench",
+      "purpose": "公园、亲水平台可实例化长椅",
+      "changes": "外部 glTF 和 1K 依赖封装为自包含 GLB，运行时统一夜景。",
+      "sourceFiles": [
+        "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+        "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+        "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+        "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+        "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg"
+      ],
+      "files": [
+        {
+          "path": "models/street-furniture/park-bench.glb",
+          "bytes": 1988600,
+          "sha256": "01366dba8fbdea38c2945ba6eaf91486f268785d6e849913d1df579651df05ef",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+          "triangles": 630
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "pencil-building",
+      "name": "Pencil Building",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/pencil-building",
+      "purpose": "样板区窄面宽地块与特色立面",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/buildings/pencil-building-lod1.glb",
+          "bytes": 392424,
+          "sha256": "bcb573212a153d5a4f4f92a6d4eb71da32b0629c5c75c91f6e864e760fa3c8fc",
+          "source": "https://tevy.dev/models/pencil-building/v1/lod1.glb",
+          "triangles": 11964
+        },
+        {
+          "path": "models/buildings/pencil-building-lod2.glb",
+          "bytes": 615160,
+          "sha256": "e6f4e0beef605725f4866f9fad0204debe1cc9458a066fa5ee6d081fe6658a61",
+          "source": "https://tevy.dev/models/pencil-building/v1/lod2.glb",
+          "triangles": 2337
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "rooftop_night",
+      "name": "Rooftop Night",
+      "author": "Greg Zaal",
+      "page": "https://polyhaven.com/a/rooftop_night",
+      "purpose": "低亮度城市蓝调时刻玻璃及金属环境反射",
+      "changes": "使用 1K Radiance HDR，经 PMREM 预滤波并校准环境反射强度。",
+      "files": [
+        {
+          "path": "hdri/rooftop-night-1k.hdr",
+          "bytes": 1624479,
+          "sha256": "ae4b5c0ce8ad9e69be22ab485197bec8e90a40205e76ea1a1f491c74fb554500",
+          "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/rooftop_night_1k.hdr"
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "sugar-maple",
+      "name": "Sugar Maple",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/sugar-maple",
+      "purpose": "广场与滨水公园立体树冠",
+      "changes": "保留原压缩 GLB，运行时按米制包围盒缩放和落地，适配固定夜景材质。",
+      "files": [
+        {
+          "path": "models/vegetation/sugar-maple-lod2.glb",
+          "bytes": 712964,
+          "sha256": "9fb13ffb72b026e824dc747a6d49bf6a842450404b06a78fd9df05c4e965128b",
+          "source": "https://tevy.dev/models/sugar-maple/v1/lod2.glb",
+          "triangles": 6380
+        }
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "worn_asphalt",
+      "name": "worn asphalt",
+      "author": "Amal Kumar",
+      "page": "https://polyhaven.com/a/worn_asphalt",
+      "purpose": "道路沥青、干燥时微反射",
+      "changes": "选用 1K JPEG 漫反射、OpenGL 法线和打包 AO/粗糙度/金属度。",
+      "files": [
+        {
+          "path": "textures/pbr/asphalt-color.jpg",
+          "bytes": 914719,
+          "sha256": "3bf71ad290730092ad2aee85e246b2e43318bc1f32261826ba91250e815b5f72",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_diff_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/asphalt-normal.jpg",
+          "bytes": 1503498,
+          "sha256": "5f835d192dac296674229a763553f356f5e206bb7f6d812bca5b0f38fc5302a4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_nor_gl_1k.jpg"
+        },
+        {
+          "path": "textures/pbr/asphalt-orm.jpg",
+          "bytes": 1184182,
+          "sha256": "df8f97e3739be52933907f92527c79aac7c3d0e6f7c76fa0ce709815bfd0fe51",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_arm_1k.jpg"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

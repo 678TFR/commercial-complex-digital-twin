@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07101b" />
+  <title>大型商业与展示中心综合体智慧安全监测平台</title>
+  <!-- server-only:start -->
+  <script>
+    if (location.protocol === 'file:') document.documentElement.classList.add('local-file');
+  </script>
+  <style>
+    .file-help { display: none; }
+    .local-file body { margin: 0; background: #081423; color: #dfedf9; font: 16px/1.7 system-ui, sans-serif; }
+    .local-file body > :not(.file-help) { display: none !important; }
+    .local-file .file-help { display: block; max-width: 630px; margin: 12vh auto; padding: 28px; }
+    .local-file a { color: #8dcfee; }
+  </style>
+  <!-- server-only:end -->
+</head>
+<body class="dashboard-body">
+  <!-- server-only:start -->
+  <main class="file-help">
+    <h1>请通过网页地址打开监测平台</h1>
+    <p>直接打开 HTML 文件时，浏览器无法读取应用模块和三维资源。</p>
+    <p>在项目文件夹中双击「打开本机预览.cmd」，或打开已经启动的 <a href="http://127.0.0.1:4181/">本机预览</a>。</p>
+    <p>如需双击打开，请在同一文件夹中打开「大型商业与展示中心综合体智慧安全监测平台.html」。</p>
+  </main>
+  <!-- server-only:end -->
+  <div class="platform" id="platform">
+    <header class="platform-header">
+      <a class="platform-identity" href="#/" title="返回首页">
+        <div class="building-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <h1>大型商业与展示中心综合体智慧安全监测平台</h1>
+          <p>COMMERCIAL &amp; EXHIBITION COMPLEX <span> / </span> SAFETY OPERATIONS</p>
+        </div>
+      </a>
+      <nav class="platform-nav" aria-label="主导航">
+        <a href="#/" data-nav="home">总览</a>
+        <a href="#/pro/fire" data-nav="pro-fire">消防监测</a>
+        <a href="#/monitor/equipment" data-nav="equipment">设备运维</a>
+        <a href="#/simulate" data-nav="simulate">事故模拟</a>
+        <a href="#/plans" data-nav="plans">应急指挥</a>
+        <a href="#/pro/history" data-nav="pro-history">数据分析</a>
+      </nav>
+      <div class="platform-status">
+        <time id="system-clock"><span id="clock-date"></span><strong id="clock-time"></strong></time>
+        <button class="header-weather" id="header-weather" type="button" data-home-action="weather" aria-label="查看参考天气">天气 —</button>
+        <div class="service-state"><i></i><span>系统运行正常<small>模拟数据</small></span></div>
+        <a class="header-alert" href="#/alarms"><span>当前报警</span><strong id="header-alarm">—</strong></a>
+        <button class="fullscreen-button" id="fullscreen" type="button" aria-label="全屏" title="全屏"><i></i><span>全屏</span></button>
+      </div>
+    </header>
+
+    <main class="platform-content">
+      <section id="dashboard-home" class="home-grid" aria-label="综合安全监测总览">
+        <aside class="dashboard-rail left-rail" id="dashboard-left" aria-label="建筑概况和运行态势"></aside>
+        <div id="home-scene-slot" class="scene-slot">
+          <section class="scene-panel" id="scene-panel" aria-label="三维商业综合体">
+            <header class="scene-header">
+              <div class="scene-heading"><i></i><h2>三维综合体</h2></div>
+              <div class="scene-actions">
+                <nav class="look-switch" aria-label="视觉模式">
+                  <button type="button" data-look="real" aria-pressed="true">真实建筑</button>
+                  <button type="button" data-look="digital" aria-pressed="false">数字孪生</button>
+                </nav>
+                <button id="environment-toggle" type="button" aria-expanded="false" aria-controls="environment-panel">城市环境</button>
+                <button id="reset" type="button" title="返回城市总览 (R)">城市总览</button>
+              </div>
+            </header>
+            <div id="viewport" aria-label="可交互三维建筑场景">
+      <aside id="environment-panel" aria-labelledby="environment-title" hidden></aside>
+      <a id="home-incident" href="#/simulate" hidden></a>
+      <p id="status" role="status">正在加载建筑模型…</p>
+      <nav class="modes" aria-label="展示模式">
+        <button type="button" data-mode="surface" aria-pressed="true">地上</button>
+        <button type="button" data-mode="section" aria-pressed="false">地下剖透</button>
+        <button type="button" data-mode="b1" aria-pressed="false" aria-label="B1 地下商业街">B1</button>
+        <button type="button" data-mode="b2" aria-pressed="false" aria-label="B2 地下停车场">B2</button>
+        <button type="button" data-mode="b3" aria-pressed="false" aria-label="B3 地下停车场">B3</button>
+      </nav>
+      <div class="camera-console" id="camera-console">
+        <nav aria-label="摄像机模式">
+          <button type="button" data-camera="overview">参考图视角</button>
+          <button type="button" data-camera="fly">自由航拍</button>
+          <button type="button" data-camera="walk">地面漫游</button>
+          <button type="button" data-camera="high">高空俯瞰</button>
+          <button type="button" data-camera="transport">互通立交</button>
+          <button type="button" data-camera="cruise">自动巡航</button>
+          <label><input type="checkbox" id="camera-labels" checked>监测标签</label>
+        </nav>
+        <div id="camera-altitude" hidden><button type="button" data-camera="top">正上方</button><button type="button" data-camera="high">斜 45°</button><button type="button" data-camera="city">滨水全景</button><button type="button" data-camera="lakeExpress">跨湖高架</button><button type="button" data-camera="junctionwalk">立交桥下</button><button type="button" data-camera="waterwalk">滨水步行</button><button type="button" data-camera="tunnelwalk">隧道步行</button></div>
+        <div id="camera-routes" hidden><label>巡航路线 <select id="cruise-route">
+          <option value="city">A · 城市全景</option><option value="complex">B · 综合体环绕</option>
+          <option value="waterfront">C · 滨水城市</option><option value="safety">D · 综合体安全巡检</option>
+        </select></label></div>
+        <div id="camera-cruise" hidden><button type="button" id="cruise-pause">暂停</button><button type="button" id="cruise-stop">停止</button>
+          <button type="button" data-camera="fly">转自由航拍</button><label>速度 <select id="cruise-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+          <progress id="cruise-progress" max="1" value="0" aria-label="巡航进度"></progress></div>
+        <p id="camera-help" hidden></p>
+      </div>
+      <div id="scene-annotations" class="scene-annotations" hidden></div>
+      <nav id="scene-depth" class="scene-depth" aria-label="场景查看层级">
+        <span id="scene-depth-label" aria-live="polite">L0 城市总览</span>
+        <button id="scene-depth-back" type="button" hidden>返回上一级</button>
+        <button id="scene-depth-core" type="button">进入核心建筑</button>
+      </nav>
+      <div id="twin-tools" class="twin-tools">
+        <label for="region-select">建筑区域</label>
+        <select id="region-select"><option value="">选择区域</option></select>
+        <label for="monitor-select">设备定位</label>
+        <select id="monitor-select"><option value="">定位设备</option></select>
+      </div>
+      <aside class="mode-note" id="mode-note" aria-live="polite" hidden>
+        <h2 id="mode-title"></h2>
+        <p id="mode-detail"></p>
+        <ul class="section-key" id="section-key" hidden>
+          <li><i></i>B1 商业与地铁</li>
+          <li><i></i>B2 停车场</li>
+          <li><i></i>B3 停车场</li>
+        </ul>
+      </aside>
+      <nav class="views" id="surface-views" aria-label="观察视角">
+        <button type="button" data-view="overview" aria-pressed="true">全景</button>
+        <button type="button" data-view="plaza" aria-pressed="false">广场</button>
+        <button type="button" data-view="front" aria-pressed="false">正面</button>
+        <button type="button" data-view="aerial" aria-pressed="false">鸟瞰</button>
+        <button type="button" data-view="east" aria-pressed="false">东侧</button>
+        <button type="button" data-view="rear" aria-pressed="false">背面</button>
+      </nav>
+      <aside class="region-panel" id="region-panel" aria-labelledby="region-name" hidden>
+        <header class="region-panel-header">
+          <div>
+            <div class="region-meta"><code id="region-code"></code><span id="region-level"></span></div>
+            <h2 id="region-name"></h2>
+          </div>
+          <button id="region-close" type="button" aria-label="关闭区域信息">×</button>
+        </header>
+        <p id="region-detail"></p>
+        <div class="region-floor-row" id="floor-row" hidden>
+          <label for="region-floor">定位楼层</label>
+          <select id="region-floor"><option value="">选择标高</option></select>
+        </div>
+        <div id="interior-entries" class="interior-entries" hidden></div>
+        <div id="monitor-details" class="monitor-details" hidden>
+          <div class="monitor-meta"><span>演示数据</span><span id="monitor-status" class="risk-status"></span></div>
+          <strong id="monitor-code"></strong>
+          <span class="monitor-reading" id="monitor-reading"></span>
+          <p id="monitor-location"></p>
+          <div id="monitor-trend" class="monitor-trend"></div>
+          <a id="monitor-specialty" class="action-link">专业监测 ›</a>
+          <button id="monitor-recenter" type="button">重新定位</button>
+        </div>
+        <div id="core-safety"></div>
+      </aside>
+      <aside id="city-card" class="city-card" aria-labelledby="city-card-name" hidden>
+        <header><span>周边城市 · 演示数据</span><button id="city-close" type="button" aria-label="关闭城市信息">×</button></header>
+        <h2 id="city-card-name"></h2><dl id="city-card-properties"></dl><p id="city-card-description"></p>
+      </aside>
+      <div id="scene-hover" class="scene-hover" hidden></div>
+      <aside class="risk-key" id="risk-key" aria-label="演示风险状态图例" hidden>
+        <span>演示监测</span><span><i></i>正常</span><span><i></i>预警</span><span><i></i>危险</span>
+      </aside>
+      <footer class="viewport-footer">
+        <span class="descriptor">商业综合体与城市环境</span>
+        <a class="osm-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        <span class="desktop-help">拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 右键平移</span>
+        <span class="touch-help">单指旋转 <b>·</b> 双指缩放与平移</span>
+      </footer>
+            </div>
+          </section>
+        </div>
+        <aside class="dashboard-rail right-rail" id="dashboard-right" aria-label="设备、环境和实时监测"></aside>
+      </section>
+      <section class="module-page" id="module-page" aria-label="业务子页面" hidden></section>
+    </main>
+
+    <footer class="platform-footer">
+      <a class="footer-link" href="#/monitor/equipment"><span class="footer-icon" aria-hidden="true">◫</span>设备监测</a>
+      <nav class="quick-nav" aria-label="快捷导航">
+        <button type="button" data-home-action="panorama"><span aria-hidden="true">⌂</span>全景漫游</button>
+        <a href="#/floors" data-nav="floors"><span aria-hidden="true">▤</span>楼层分布</a>
+        <button type="button" data-home-action="device"><span aria-hidden="true">◉</span>设备定位</button>
+        <a href="#/alarms" data-nav="alarms"><span aria-hidden="true">◈</span>报警事件</a>
+        <a href="#/plans"><span aria-hidden="true">▧</span>应急预案</a>
+        <button type="button" data-home-action="settings"><span aria-hidden="true">⚙</span>系统设置</button>
+      </nav>
+      <a class="footer-link" href="#/monitor/fire">消防监测<span class="footer-icon" aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+  <dialog class="system-settings" id="system-settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <header><h2 id="settings-title">场景显示设置</h2><button aria-label="关闭设置">×</button></header>
+      <label>城市画质 <select id="display-quality"><option value="low">低 · 流畅</option><option value="medium" selected>中 · 均衡</option><option value="high">高 · 清晰</option><option value="ultra">极致 · 高精反射</option></select></label>
+      <label>地面阴影 <select id="shadow-quality"><option value="preset">跟随画质</option><option value="off">关闭</option><option value="soft">近区柔和阴影</option></select></label>
+      <label><input type="checkbox" id="city-information">显示综合体监测图层</label>
+      <button type="button" id="scene-capture">保存当前三维画面</button>
+      <p id="scene-capture-status" role="status" hidden></p>
+    </form>
+  </dialog>
+  <script type="module" src="/src/dashboard.js"></script>
+</body>
+</html>

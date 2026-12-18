@@ -1,0 +1,22 @@
+{
+  "name": "commercial-exhibition-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:offline": "node scripts/build-offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "generate:city": "node scripts/generate-city.mjs",
+    "process:osm": "node scripts/process-osm.mjs && node scripts/generate-city.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "echarts": "6.0.0",
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "vite": "8.0.0"
+  }
+}
